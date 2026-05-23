@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String?
+  email        String        @unique
+  password     String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  notes        Note[]
+  quizSessions QuizSession[]
+}
+
+model Note {
+  id           String        @id @default(cuid())
+  title        String
+  rawText      String
+  summary      String?
+  difficulty   String        @default("medium")
+  subject      String?
+  tags         String        @default("[]")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  flashcards   Flashcard[]
+  concepts     Concept[]
+  quizSessions QuizSession[]
+}
+
+model Flashcard {
+  id         String   @id @default(cuid())
+  question   String
+  answer     String
+  difficulty String   @default("medium")
+  noteId     String
+  createdAt  DateTime @default(now())
+  note       Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+}
+
+model Concept {
+  id         String   @id @default(cuid())
+  term       String
+  definition String
+  category   String?
+  noteId     String
+  createdAt  DateTime @default(now())
+  note       Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+}
+
+model QuizSession {
+  id        String   @id @default(cuid())
+  userId    String
+  noteId    String?
+  score     Int      @default(0)
+  totalQ    Int      @default(0)
+  questions String   @default("[]")
+  answers   String   @default("[]")
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  note      Note?    @relation(fields: [noteId], references: [id], onDelete: SetNull)
+}

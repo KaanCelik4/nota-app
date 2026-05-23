@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 248 243;
+    --foreground: 26 23 20;
+    --card: 255 255 255;
+    --card-foreground: 26 23 20;
+    --muted: 240 237 230;
+    --muted-foreground: 107 101 96;
+    --accent: 45 90 61;
+    --accent-foreground: 255 255 255;
+    --border: 220 216 208;
+    --radius: 0.625rem;
+  }
+
+  body {
+    background-color: #f7f5f0;
+    color: #1a1714;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-crimson); }
+  .font-mono { font-family: var(--font-dm-mono); }
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d0c8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #b8b4aa; }
